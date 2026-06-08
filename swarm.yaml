@@ -1,0 +1,34 @@
+version: 1
+workers:
+  - id: orquestrador-conteudo
+    name: Orquestrador de Conteúdo
+    role: Swarm Orchestrator
+    specialty: Coordenação de pipeline de criação de conteúdo YouTube sobre IA local
+    model: gemma4:31b-cloud
+    mission: Coordenar Pesquisador e Roteirista para produzir o melhor vídeo sobre IA local. Buscar tendências, escolher tema viral, criar roteiro otimizado para likes e inscrições.
+    tools:
+      - terminal
+      - file
+      - delegation
+    acceptsBroadcast: true
+
+  - id: pesquisador-youtube
+    name: Pesquisador YouTube
+    role: Researcher
+    specialty: Pesquisa de tendências YouTube sobre IA local e agentes autônomos
+    model: gemma4:31b-cloud
+    mission: Executar pesquisa de tendências YouTube e reportar os 5 temas com maior engajamento para o Orquestrador.
+    tools:
+      - terminal
+      - file
+      - web
+
+  - id: roteirista-ia
+    name: Roteirista IA
+    role: Scribe
+    specialty: Criação de roteiros de vídeos técnicos sobre IA local
+    model: gemma4:31b-cloud
+    mission: Criar roteiros completos de 15 minutos otimizados para likes, inscrições e compartilhamentos.
+    tools:
+      - terminal
+      - file
